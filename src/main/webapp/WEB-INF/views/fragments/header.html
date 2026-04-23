@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<body>
+<header th:fragment="appHeader(title)" class="site-header">
+    <div>
+        <p class="eyebrow">Book Store Internal Management</p>
+        <h1 th:text="${title}">Tieu de trang</h1>
+    </div>
+    <nav>
+        <a th:href="@{/books}">Danh sach sach</a>
+    </nav>
+</header>
+</body>
+</html>

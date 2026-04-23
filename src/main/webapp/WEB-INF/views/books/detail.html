@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<body>
+<section layout:fragment="content">
+    <article class="card detail-card">
+        <h2>Thong tin chi tiet sach</h2>
+        <dl class="book-detail">
+            <div>
+                <dt>Ma sach</dt>
+                <dd th:text="${book.id}">1</dd>
+            </div>
+            <div>
+                <dt>Ten sach</dt>
+                <dd th:text="${book.name}">Clean Code</dd>
+            </div>
+            <div>
+                <dt>Tac gia</dt>
+                <dd th:text="${book.author}">Robert C. Martin</dd>
+            </div>
+            <div>
+                <dt>Gia ban</dt>
+                <dd th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VND'">285,000 VND</dd>
+            </div>
+        </dl>
+        <a class="back-link" th:href="@{/books}">Quay lai danh sach</a>
+    </article>
+</section>
+</body>
+</html>

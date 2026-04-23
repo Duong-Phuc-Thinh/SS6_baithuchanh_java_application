@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="vi"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layouts/main}">
+<body>
+<section layout:fragment="content">
+    <div class="card">
+        <div class="card-header">
+            <h2>Danh sach sach</h2>
+            <p>Nhung sach co gia tu 300.000 VND tro len duoc danh dau noi bat.</p>
+        </div>
+
+        <table class="book-table">
+            <thead>
+            <tr>
+                <th>Ma sach</th>
+                <th>Ten sach</th>
+                <th>Tac gia</th>
+                <th>Gia ban</th>
+                <th>Chi tiet</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="book : ${books}" th:classappend="${book.price >= 300000} ? 'expensive-book'">
+                <td th:text="${book.id}">1</td>
+                <td th:text="${book.name}">Clean Code</td>
+                <td th:text="${book.author}">Robert C. Martin</td>
+                <td th:text="${#numbers.formatDecimal(book.price, 0, 'COMMA', 0, 'POINT')} + ' VND'">285,000 VND</td>
+                <td>
+                    <a class="detail-link" th:href="@{/books/detail(id=${book.id})}">Xem chi tiet</a>
+                </td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</section>
+</body>
+</html>

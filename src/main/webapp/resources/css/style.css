@@ -1,0 +1,143 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background: linear-gradient(180deg, #f4f1ea 0%, #fcfbf7 100%);
+    color: #1f2933;
+}
+
+a {
+    color: #8b4513;
+    text-decoration: none;
+}
+
+a:hover {
+    text-decoration: underline;
+}
+
+.page-shell {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.site-header,
+.site-footer,
+.content {
+    width: min(1080px, calc(100% - 32px));
+    margin: 0 auto;
+}
+
+.site-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    padding: 28px 0 20px;
+}
+
+.eyebrow {
+    margin: 0 0 6px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: #9a6700;
+}
+
+.site-header h1 {
+    margin: 0;
+}
+
+.content {
+    flex: 1;
+    padding: 12px 0 32px;
+}
+
+.card {
+    background: #ffffff;
+    border-radius: 18px;
+    padding: 24px;
+    box-shadow: 0 16px 40px rgba(31, 41, 51, 0.08);
+}
+
+.card-header {
+    margin-bottom: 20px;
+}
+
+.card-header h2,
+.detail-card h2 {
+    margin-top: 0;
+}
+
+.book-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.book-table th,
+.book-table td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.book-table thead {
+    background: #f8f3e8;
+}
+
+.expensive-book {
+    background: #fff3cd;
+    color: #7c2d12;
+    font-weight: 600;
+}
+
+.detail-link,
+.back-link {
+    font-weight: 600;
+}
+
+.book-detail {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+    margin: 24px 0;
+}
+
+.book-detail div {
+    padding: 16px;
+    background: #f8fafc;
+    border-radius: 12px;
+}
+
+.book-detail dt {
+    font-size: 13px;
+    color: #52606d;
+    margin-bottom: 6px;
+}
+
+.book-detail dd {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.site-footer {
+    padding: 16px 0 32px;
+    color: #52606d;
+    font-size: 14px;
+}
+
+@media (max-width: 768px) {
+    .site-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .book-table {
+        display: block;
+        overflow-x: auto;
+    }
+}
